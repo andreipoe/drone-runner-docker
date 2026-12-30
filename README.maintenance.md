@@ -24,19 +24,16 @@ entries from `docker/manifest.tmpl`
 | `15cfff0` | `WithAPIVersionNegotiation()` in `engine/engine.go`, so one binary works against older/newer daemons |
 | `7ed11e1` | `govulncheck` CI gate (pinned v1.11.0, fails on reachable vulns only) + monthly `renovate.json` |
 | `8749d5a` | Docs: fix references to nonexistent `scripts/build_all.sh`, `Dockerfile.linux.arm`, `version/version.go` |
-| — | CI/manifest: remove windows‑1809, windows‑ltsc2022 and linux‑ppc64le pipelines and manifest entries; Linux + manifest pipelines trigger on `refs/heads/maintenance` |
-
-Deliberately not done: Windows base‑image/manifest changes,
-image scanning/signing/SBOM in CI (needs registry/signing
-credentials), and version stamping at release time.
-
-Verified on this branch: `go vet` clean, `go test ./...` passes,
-`govulncheck` reports 0 reachable vulnerabilities, and
-`sh scripts/build.sh` cross‑compiles amd64/arm64. The Docker images
-themselves were not built in the maintenance environment (no Docker
-available) — see below.
 
 ## Building the images
+
+Use the helper build script:
+
+```sh
+./scripts/build-docker.sh
+```
+
+Or build manually:
 
 ```bash
 git checkout maintenance
