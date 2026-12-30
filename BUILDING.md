@@ -1,4 +1,4 @@
-1. Install go 1.21 or higher
+1. Install go 1.27.5 or a later supported release
 2. Test
 
     go test ./...
