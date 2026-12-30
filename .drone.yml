@@ -12,6 +12,7 @@ platform:
 steps:
   - name: test
     image: golang:1.27.5
+    pull: always
     commands:
       - go test -cover ./...
     volumes:
@@ -20,6 +21,7 @@ steps:
 
   - name: build
     image: golang:1.27.5
+    pull: always
     commands:
       - sh scripts/build.sh
     volumes:
@@ -52,13 +54,14 @@ steps:
       - go env
   - name: build
     image: golang:1.27.5
+    pull: always
     environment:
       CGO_ENABLED: "0"
     commands:
       - go build -o release/linux/amd64/drone-runner-docker
   - name: publish
-    image: plugins/docker
-    pull: if-not-exists
+    image: plugins/docker:21.3.12
+    pull: always
     settings:
       repo: drone/drone-runner-docker
       auto_tag: true
@@ -105,13 +108,14 @@ steps:
       - go env
   - name: build
     image: golang:1.27.5
+    pull: always
     environment:
       CGO_ENABLED: "0"
     commands:
       - go build -o release/linux/arm64/drone-runner-docker
   - name: publish
-    image: plugins/docker
-    pull: if-not-exists
+    image: plugins/docker:21.3.12
+    pull: always
     settings:
       repo: drone/drone-runner-docker
       auto_tag: true
