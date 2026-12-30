@@ -1,18 +1,15 @@
 # Maintenance notes
 
-Date: 2026-12-30
+**Updated**: 2026-12-30
 
 This branch (`maintenance`) records a security/maintenance pass over
-`drone-runner-docker`, applied as one commit per step. **Only some
+`drone-runner-docker`.
+**Only some
 platforms have been updated:** the changes target Linux on x86‑64
-(amd64) and aarch64 (arm64). The Windows (1809, ltsc2022) and
+(amd64) and aarch64 (arm64).
+The Windows (1809, ltsc2022) and
 ppc64le pipelines have been removed from `.drone.yml` and their
-entries from `docker/manifest.tmpl`, so CI on this branch builds
-and publishes only the Linux images (their Dockerfiles remain in
-the repo but are no longer built or published). The Linux and
-manifest pipelines also trigger on `refs/heads/maintenance`, so
-adding this branch to a Drone instance builds the updated images
-from it directly.
+entries from `docker/manifest.tmpl`
 
 ## Changes
 
@@ -56,10 +53,3 @@ docker buildx build --platform linux/arm64 --load -t drone/drone-runner-docker:m
 # 3. Smoke test
 docker run --rm drone/drone-runner-docker:maint-linux-amd64 --help
 ```
-
-Notes: on an x86 host the arm64 build runs under qemu emulation via
-buildx (ensure binfmt/qemu is registered, e.g.
-`docker run --privileged --rm tonistiigi/binfmt --install all`) —
-slow but works; building natively on an arm64 host is faster. A
-checksum failure during the tmate step (`sha256sum -c -`) means the
-download was corrupted or tampered with, and the build aborts.
