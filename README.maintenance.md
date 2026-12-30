@@ -5,11 +5,14 @@ Date: 2026-12-30
 This branch (`maintenance`) records a security/maintenance pass over
 `drone-runner-docker`, applied as one commit per step. **Only some
 platforms have been updated:** the changes target Linux on x86‑64
-(amd64) and aarch64 (arm64). The Windows and ppc64le Dockerfiles and
-`docker/manifest.tmpl` are untouched. The single cross‑platform
-exception is the Go builder image tag in the Windows CI steps
-(`golang:1.21` → `golang:1.27.5`), bumped because the raised
-`go 1.26` directive in `go.mod` would no longer compile under Go 1.21.
+(amd64) and aarch64 (arm64). The Windows (1809, ltsc2022) and
+ppc64le pipelines have been removed from `.drone.yml` and their
+entries from `docker/manifest.tmpl`, so CI on this branch builds
+and publishes only the Linux images (their Dockerfiles remain in
+the repo but are no longer built or published). The Linux and
+manifest pipelines also trigger on `refs/heads/maintenance`, so
+adding this branch to a Drone instance builds the updated images
+from it directly.
 
 ## Changes
 
@@ -24,6 +27,7 @@ exception is the Go builder image tag in the Windows CI steps
 | `15cfff0` | `WithAPIVersionNegotiation()` in `engine/engine.go`, so one binary works against older/newer daemons |
 | `7ed11e1` | `govulncheck` CI gate (pinned v1.11.0, fails on reachable vulns only) + monthly `renovate.json` |
 | `8749d5a` | Docs: fix references to nonexistent `scripts/build_all.sh`, `Dockerfile.linux.arm`, `version/version.go` |
+| — | CI/manifest: remove windows‑1809, windows‑ltsc2022 and linux‑ppc64le pipelines and manifest entries; Linux + manifest pipelines trigger on `refs/heads/maintenance` |
 
 Deliberately not done: Windows base‑image/manifest changes,
 image scanning/signing/SBOM in CI (needs registry/signing

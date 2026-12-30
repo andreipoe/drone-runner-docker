@@ -84,6 +84,7 @@ steps:
     when:
       ref:
         - refs/heads/master
+        - refs/heads/maintenance
         - refs/tags/*
 
 depends_on:
@@ -92,6 +93,7 @@ depends_on:
 trigger:
   ref:
     - refs/heads/master
+    - refs/heads/maintenance
     - refs/tags/**
     - refs/pull/**
 
@@ -138,6 +140,7 @@ steps:
     when:
       ref:
         - refs/heads/master
+        - refs/heads/maintenance
         - refs/tags/*
 
 depends_on:
@@ -146,114 +149,7 @@ depends_on:
 trigger:
   ref:
     - refs/heads/master
-    - refs/tags/**
-    - refs/pull/**
-
----
-kind: pipeline
-type: vm
-name: windows-1809
-
-platform:
-  os: windows
-  arch: amd64
-
-pool:
-  use: windows
-
-steps:
-  - name: environment
-    image: golang:1.27.5
-    pull: always
-    environment:
-      CGO_ENABLED: "0"
-    commands:
-      - go version
-      - go env
-  - name: build
-    image: golang:1.27.5
-    environment:
-      CGO_ENABLED: "0"
-    commands:
-      - go build -o release/windows/amd64/drone-runner-docker.exe
-  - name: docker
-    image: plugins/docker
-    settings:
-      dockerfile: docker/Dockerfile.windows.1809
-      repo: drone/drone-runner-docker
-      username:
-        from_secret: docker_username
-      password:
-        from_secret: docker_password
-      auto_tag: true
-      auto_tag_suffix: windows-1809-amd64
-      daemon_off: true
-      purge: false
-    when:
-      ref:
-        - refs/heads/master
-        - refs/tags/**
-
-depends_on:
-  - testing
-
-trigger:
-  ref:
-    - refs/heads/master
-    - refs/tags/**
-    - refs/pull/**
-
----
-kind: pipeline
-type: vm
-name: windows-ltsc2022
-
-platform:
-  os: windows
-  arch: amd64
-
-pool:
-  use: windows-2022
-
-steps:
-  - name: environment
-    image: golang:1.27.5
-    pull: always
-    environment:
-      CGO_ENABLED: "0"
-    commands:
-      - go version
-      - go env
-  - name: build
-    image: golang:1.27.5
-    environment:
-      CGO_ENABLED: "0"
-    commands:
-      - go build -o release/windows/amd64/drone-runner-docker.exe
-  - name: docker
-    image: plugins/docker
-    settings:
-      dockerfile: docker/Dockerfile.windows.ltsc2022
-      repo: drone/drone-runner-docker
-      username:
-        from_secret: docker_username
-      password:
-        from_secret: docker_password
-      auto_tag: true
-      auto_tag_suffix: windows-ltsc2022-amd64
-      daemon_off: true
-      purge: false
-    when:
-      ref:
-        - refs/heads/master
-        - refs/tags/**
-
-depends_on:
-  - testing
-  
-trigger:
-  ref:
-    - refs/heads/master
+    - refs/heads/maintenance
     - refs/tags/**
     - refs/pull/**
 
@@ -278,10 +174,9 @@ steps:
 depends_on:
   - linux-amd64
   - linux-arm64
-  - windows-1809
-  - windows-ltsc2022
 
 trigger:
   ref:
     - refs/heads/master
+    - refs/heads/maintenance
     - refs/tags/*
