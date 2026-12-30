@@ -19,6 +19,16 @@ steps:
       - name: go
         path: /go
 
+  - name: vulncheck
+    image: golang:1.27.5
+    pull: always
+    commands:
+      - go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
+      - govulncheck ./...
+    volumes:
+      - name: go
+        path: /go
+
   - name: build
     image: golang:1.27.5
     pull: always
