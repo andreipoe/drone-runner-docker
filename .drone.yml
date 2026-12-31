@@ -11,7 +11,7 @@ platform:
 
 steps:
   - name: test
-    image: golang:1.27.5
+    image: golang:1.27
     pull: always
     commands:
       - go test -cover ./...
@@ -20,7 +20,7 @@ steps:
         path: /go
 
   - name: vulncheck
-    image: golang:1.27.5
+    image: golang:1.27
     pull: always
     commands:
       - go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
@@ -30,7 +30,7 @@ steps:
         path: /go
 
   - name: build
-    image: golang:1.27.5
+    image: golang:1.27
     pull: always
     commands:
       - sh scripts/build.sh
@@ -55,7 +55,7 @@ pool:
 
 steps:
   - name: environment
-    image: golang:1.27.5
+    image: golang:1.27
     pull: always
     environment:
       CGO_ENABLED: "0"
@@ -63,14 +63,14 @@ steps:
       - go version
       - go env
   - name: build
-    image: golang:1.27.5
+    image: golang:1.27
     pull: always
     environment:
       CGO_ENABLED: "0"
     commands:
       - go build -o release/linux/amd64/drone-runner-docker
   - name: publish
-    image: plugins/docker:21.3.12
+    image: plugins/docker
     pull: always
     settings:
       repo: drone/drone-runner-docker
@@ -111,7 +111,7 @@ pool:
 
 steps:
   - name: environment
-    image: golang:1.27.5
+    image: golang:1.27
     pull: always
     environment:
       CGO_ENABLED: "0"
@@ -119,14 +119,14 @@ steps:
       - go version
       - go env
   - name: build
-    image: golang:1.27.5
+    image: golang:1.27
     pull: always
     environment:
       CGO_ENABLED: "0"
     commands:
       - go build -o release/linux/arm64/drone-runner-docker
   - name: publish
-    image: plugins/docker:21.3.12
+    image: plugins/docker
     pull: always
     settings:
       repo: drone/drone-runner-docker

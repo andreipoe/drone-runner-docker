@@ -1,4 +1,4 @@
-FROM alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2 as alpine
+FROM alpine:3.23 as alpine
 RUN apk add -U --no-cache ca-certificates
 
 RUN wget https://github.com/tmate-io/tmate/releases/download/2.4.0/tmate-2.4.0-static-linux-arm64v8.tar.xz

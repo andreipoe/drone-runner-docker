@@ -11,20 +11,6 @@ The Windows (1809, ltsc2022) and
 ppc64le pipelines have been removed from `.drone.yml` and their
 entries from `docker/manifest.tmpl`
 
-## Changes
-
-| Commit | Change |
-|---|---|
-| `7056aad` | CI builders `golang:1.21` → pinned `golang:1.27.5` (Go 1.21 is EOL since Aug 2024) |
-| `d226a68` | Deps: docker v25.0.18 (same Engine API 1.44), runner‑go v1.13.0, x/net v0.64.0, x/text v0.45.0; go directive → 1.26.0; five test‑only vet fixes (`t.Error`/`t.Skip`) |
-| `6e585b7` | `docker/distribution` → `distribution/reference` import swap (drops archived module) |
-| `189a025` | Linux CI: `pull: always`, `plugins/docker:21.3.12` pinned |
-| `051cbbf` | `Dockerfile.linux.{amd64,arm64}`: `alpine:3.23@sha256:469c9ea4…` (was floating `alpine:3`) |
-| `92c3bd0` | tmate 2.4.0 tarballs verified with `sha256sum -c` before unpacking (version unchanged) |
-| `15cfff0` | `WithAPIVersionNegotiation()` in `engine/engine.go`, so one binary works against older/newer daemons |
-| `7ed11e1` | `govulncheck` CI gate (pinned v1.11.0, fails on reachable vulns only) + monthly `renovate.json` |
-| `8749d5a` | Docs: fix references to nonexistent `scripts/build_all.sh`, `Dockerfile.linux.arm`, `version/version.go` |
-
 ## Building the images
 
 Use the helper build script:
